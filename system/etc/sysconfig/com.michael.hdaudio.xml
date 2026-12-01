@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- This tells Android to allow this specific app to use hidden APIs -->
+    <hidden-api-whitelisted-app package="com.michael.hdaudio" />
+    <allow-in-power-save package="com.michael.hdaudio" />
+    <allow-in-data-usage-save package="com.michael.hdaudio" />
+</config>

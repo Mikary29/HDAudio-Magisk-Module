@@ -1,0 +1,53 @@
+# 1. Library Loading, Mapping, and Execution (Vendor & Same-Process HAL labels)
+allow audioserver vendor_file file { execute read open getattr map }
+allow audioserver same_process_hal_file file { execute read open getattr map }
+
+allow hal_audio_default vendor_file file { execute read open getattr map }
+allow hal_audio_default same_process_hal_file file { execute read open getattr map }
+
+allow hal_audio_aoc vendor_file file { execute read open getattr map }
+allow hal_audio_aoc same_process_hal_file file { execute read open getattr map }
+
+# 2. Vendor Configuration Access (audio_effects.xml)
+allow audioserver vendor_configs_file file { read open getattr }
+allow hal_audio_default vendor_configs_file file { read open getattr }
+allow hal_audio_aoc vendor_configs_file file { read open getattr }
+
+# 3. Real-Time DSP Thread Scheduling & Shared Memory Buffers
+allow audioserver audioserver capability { sys_nice }
+allow audioserver audioserver_tmpfs file { read write execute map }
+allow audioserver tmpfs file { read write execute map }
+
+allow hal_audio_default hal_audio_default capability { sys_nice }
+allow hal_audio_default hal_audio_default process { execmem }
+allow hal_audio_default hal_audio_default_tmpfs file { read write execute map }
+allow hal_audio_default tmpfs file { read write execute map }
+
+allow hal_audio_aoc hal_audio_aoc capability { sys_nice }
+allow hal_audio_aoc hal_audio_aoc process { execmem }
+allow hal_audio_aoc hal_audio_aoc_tmpfs file { read write execute map }
+allow hal_audio_aoc tmpfs file { read write execute map }
+
+# 4. Modern AIDL Binder IPC (AudioServer <-> Audio HAL)
+allow audioserver hal_audio_default binder { call transfer }
+allow hal_audio_default audioserver binder { call transfer }
+
+allow audioserver hal_audio_aoc binder { call transfer }
+allow hal_audio_aoc audioserver binder { call transfer }
+
+# 5. App IPC Communication with AudioServer (Android 17 targetSDK domains)
+allow untrusted_app audioserver binder { call transfer }
+allow untrusted_app_all audioserver binder { call transfer }
+allow priv_app audioserver binder { call transfer }
+
+allow audioserver untrusted_app binder { call transfer }
+allow audioserver untrusted_app_all binder { call transfer }
+allow audioserver priv_app binder { call transfer }
+
+# 6. Audio Service Discovery
+allow untrusted_app audioserver_service service_manager find
+allow untrusted_app audio_service service_manager find
+allow untrusted_app_all audioserver_service service_manager find
+allow untrusted_app_all audio_service service_manager find
+allow priv_app audioserver_service service_manager find
+allow priv_app audio_service service_manager find
