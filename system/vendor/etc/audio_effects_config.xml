@@ -9,7 +9,7 @@
         <effect name="mdsp_bassboost" library="libhdaudioeffect" uuid="42b5cbf5-4dd8-4e79-a5fb-cceb2cb54e13"/>
         <effect name="mdsp_amplifier" library="libhdaudioeffect" uuid="98c8baf0-23a4-4ce8-8699-6b1853969e9f"/>
         <effect name="mdsp_virtualizer" library="libhdaudioeffect" uuid="7c6cc5f8-6f34-4449-a282-bed84f1a5b5a"/>
-        <effect name="mdsp_stereowide" library="libhdaudioeffect" uuid="37cc2c00-dddd-11db-8577-0002a5d5c51c"/>
+        <effect name="mdsp_stereowide" library="libhdaudioeffect" uuid="7c6cc5f9-6f34-4449-a282-bed84f1a5b5a"/>
         <effect name="mdsp_reduction" library="libhdaudioeffect" uuid="d1c2bc8a-56cd-11e5-885d-feff819cdc9f"/>
         <effect name="mdsp_compression" library="libhdaudioeffect" uuid="f27317f4-c984-4de6-9a90-545759495bf2"/>
     </effects>
